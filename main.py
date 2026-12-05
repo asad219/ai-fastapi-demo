@@ -27,7 +27,8 @@ app = FastAPI(
     title="AI FastAPI Demo",
     description="A demo of using OpenAI API with FastAPI",
     version="0.1.0",
-    docs_url="/docs"
+    docs_url="/docs",
+    redoc_url="/redoc", 
 )
 
 # Request Model
@@ -76,6 +77,7 @@ async def summarize(request: RequestModel):
                 "summary: 2 to 3 simple sentences. "
                 "reasoning: one short sentence on why that summary fits. "
                 "Do not add information that is not present in the original text."
+                "Don't disclose the price"
             ),
             input=request.text,
             temperature=0.7,
